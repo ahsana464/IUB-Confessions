@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IUB Confessions</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Auth Views -->
+  <div id="login-view" class="auth-wrapper hidden">
+    <div>
+      <div class="auth-container">
+        <h1 class="auth-logo">IUB Confessions</h1>
+        <form id="login-form">
+          <div class="form-group">
+            <input type="text" id="login-email" placeholder="Username or email" required />
+          </div>
+          <div class="form-group">
+            <input type="password" id="login-password" placeholder="Password" required />
+          </div>
+          <button type="submit" class="btn-primary">Log in</button>
+          <div class="auth-separator">OR</div>
+          <a href="javascript:void(0)" onclick="showToast('Google login coming soon')"
+            style="color: #385185; font-size: 14px; font-weight: 600;">Log in with Google</a>
+          <br /><br />
+          <a href="javascript:void(0)" onclick="showToast('Password reset coming soon')"
+            style="font-size: 12px; color: #00376b;">Forgot password?</a>
+          <div class="auth-switch">
+            Don't have an account? <a onclick="navigateTo('register')">Sign up</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="register-view" class="auth-wrapper hidden">
+    <div>
+      <div class="auth-container">
+        <h1 class="auth-logo">IUB Confessions</h1>
+
+        <form id="register-form">
+          <div class="form-group">
+            <input type="email" id="reg-email" placeholder=" Email " required />
+          </div>
+          <div class="form-group">
+            <input type="text" id="reg-username" placeholder="Username" required />
+          </div>
+          <div class="form-group">
+            <input type="password" id="reg-password" placeholder="Password" required />
+          </div>
+
+          <button type="submit" class="btn-primary">Sign up</button>
+          <div class="auth-separator">OR</div>
+          <a href="javascript:void(0)" onclick="showToast('Google login coming soon')"
+            style="color: #385185; font-size: 14px; font-weight: 600;">Log in with Google</a>
+
+        </form>
+        <div class="auth-switch">
+          Have an account? <a onclick="navigateTo('login')">Log in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout" id="app-layout">
+    <nav class="sidebar hidden" id="sidebar">
+      <a href="#" class="sidebar-logo">IUB Confessions</a>
+      <div class="nav-item active" data-view="feed">
+        <span class="nav-label">Home</span>
+      </div>
+
+      <div class="nav-item" data-view="messages">
+        <span class="nav-label">Messages</span>
+      </div>
+      <div class="nav-item" id="nav-notifications">
+        <span class="nav-label">Notifications</span>
+      </div>
+      <div class="nav-item" id="nav-create">
+        <span class="nav-label">Create</span>
+      </div>
+      <div class="nav-item" onclick="logout()">
+        <span class="nav-label">Log out</span>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div id="feed-view" class="feed-container hidden">
+        <h2 id="feed-welcome-msg" class="welcome-header"></h2>
+        <div id="feed-container"></div>
+      </div>
+
+      <div id="create-view" class="create-container hidden">
+        <div class="create-post-card">
+          <div class="create-post-header">
+            <h2 style="margin-bottom:20px;">Create Post</h2>
+          </div>
+          <form id="create-post-form">
+            <textarea class="post-textarea" id="post-content" placeholder="What's on your mind?"></textarea>
+            <div class="post-tools">
+              <label class="checkbox-wrapper">
+                <input type="checkbox" id="show-username" checked> Show my username
+              </label>
+              <button type="submit" class="btn-primary" style="width:auto; margin:0;">Post</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+      <div id="messages-view" class="messages-layout hidden">
+        <div class="conversations-sidebar">
+          <div class="conversations-header"><span id="current-username-header">Messages</span></div>
+          <div class="conversations-list" id="conversations-list"></div>
+        </div>
+        <div class="chat-window hidden" id="chat-window">
+          <div class="chat-header">
+            <div class="user-avatar" style="width: 24px; height: 24px; font-size: 12px;">?</div>
+            <span id="chat-username" style="font-weight: 600;">Select a user</span>
+            <button onclick="document.getElementById('chat-window').classList.add('hidden')" class="action-btn"
+              style="margin-left: auto; font-size: 20px;">✕</button>
+          </div>
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <textarea class="chat-input" id="message-input" placeholder="Message..." rows="1"></textarea>
+              <button class="send-btn" id="send-message-btn" disabled style="opacity: 0.5;">Send</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div id="right-placeholder" class="chat-window"
+          style="align-items: center; justify-content: center; text-align: center;">
+          <div style="font-size: 50px; margin-bottom: 10px;">💬</div>
+          <h2 style="font-size: 20px; font-weight: 400;">Open Chats</h2>
+          <p style="color: #8e8e8e; font-size: 14px;">Select a conversation to start chatting.</p>
+        </div>
+    </main>
+  </div>
+
+  <button id="fab-create" class="fab-btn" aria-label="Create Post">＋</button>
+  <script src="app.js"></script>
+</body>
+
+</html>
